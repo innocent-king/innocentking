@@ -44,6 +44,29 @@ body{background:#020617;color:#fff;max-width:700px;margin:auto}
 <iframe id="fbVideo" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
+<!-- ========================================== -->
+<!-- NEECHAY WALA NAYA LIVE VIDEO SECTION -->
+<!-- ========================================== -->
+<div id="bottomLiveWrap" style="display:none; margin: 0 10px 20px 10px; background: #0f172a; border: 2px solid #facc15; border-radius: 12px; overflow: hidden; max-width: 680px;">
+    <div style="background: #facc15; color: #000; padding: 8px; text-align: center; font-weight: 900; font-size: 14px;">
+        📺 LIVE VIDEO (Admin Link)
+    </div>
+    <div id="bottomLinkText" style="color: #94a3b8; font-size: 10px; word-break: break-all; padding: 8px; text-align: center; background: #1e293b;"></div>
+    
+    <div style="position: relative; width: 100%; height: 400px; background: #000;">
+        <iframe id="bottomIframe" style="width: 100%; height: 100%; border: none;" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+        
+        <!-- Agar Facebook block kare toh ye screen aayegi -->
+        <div id="bottomBlocker" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2, 6, 23, 0.95); display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center;">
+            <div style="font-size: 50px; margin-bottom: 10px;">🛡️</div>
+            <div style="color: #ef4444; font-size: 16px; font-weight: 900; margin-bottom: 5px;">Facebook Ne Yahan Video Block Ki Hai</div>
+            <div style="color: #94a3b8; font-size: 12px; margin-bottom: 20px;">Facebook nayi websites par direct live play nahi hone deta. Neeche button se dekhein:</div>
+            <a id="bottomDirectBtn" href="#" target="_blank" style="background: #1877F2; color: #fff; padding: 15px 20px; border-radius: 8px; text-decoration: none; font-weight: 900; font-size: 16px; width: 90%; box-shadow: 0 4px 15px rgba(24, 119, 242, 0.4);">🔵 Facebook App Me Live Dekhein</a>
+        </div>
+    </div>
+</div>
+<!-- ========================================== -->
+
 <script>
 let currentFbLink='';
 function openFB(){ if(currentFbLink) window.open(currentFbLink,'_blank'); else window.open('https://www.facebook.com/asifaminstudio','_blank'); }
@@ -75,6 +98,13 @@ onValue(ref(db,'msl/pro'),s=>{
  const badge=document.getElementById('liveBadge');
  const linkText=document.getElementById('fbLinkText');
  const direct=document.getElementById('fbDirect');
+ 
+ // Naye neechay wale section ke elements
+ const bottomWrap=document.getElementById('bottomLiveWrap');
+ const bottomIframe=document.getElementById('bottomIframe');
+ const bottomLinkText=document.getElementById('bottomLinkText');
+ const bottomDirectBtn=document.getElementById('bottomDirectBtn');
+ const bottomBlocker=document.getElementById('bottomBlocker');
 
  if(currentFbLink && currentFbLink.includes('facebook.com')){
    linkText.innerText=currentFbLink;
@@ -93,12 +123,27 @@ onValue(ref(db,'msl/pro'),s=>{
      badge.innerText='⚠️ FB Blocked - Use Buttons Below';
      badge.style.background='#ef4444';
    },4000);
+   
+   // ======= NEECHAY WALY SECTION KO UPDATE KARNA =======
+   bottomWrap.style.display='block';
+   bottomLinkText.innerText=currentFbLink;
+   bottomDirectBtn.href=currentFbLink;
+   if(bottomIframe.src!==trySrc) bottomIframe.src=trySrc;
+   
+   bottomBlocker.style.display='none';
+   setTimeout(()=>{
+       bottomBlocker.style.display='flex';
+   }, 4000);
 
  } else {
    fallback.style.display='none';
    fbVideo.src='https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fasifaminstudio&tabs=timeline&width=700&height=700&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false';
    badge.innerText='🔴 WAITING FOR ADMIN';
    badge.style.background='#334155';
+   
+   // Naya section chupana jab link na ho
+   bottomWrap.style.display='none';
+   bottomIframe.src='';
  }
 });
 </script>
