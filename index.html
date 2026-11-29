@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MSL LIVE - Final Fixed</title>
+<title>MSL LIVE - Asif Amin Studio</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#020617;color:#fff;max-width:700px;margin:auto}
@@ -10,10 +10,11 @@ body{background:#020617;color:#fff;max-width:700px;margin:auto}
 .viewer-badge{background:#000;color:#22c55e;padding:4px 10px;border-radius:20px;font-size:12px;border:1px solid #22c55e}
 .iccTop{background:#0f172a;border-bottom:3px solid #facc15;padding:10px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:46px;z-index:999}
 .sc{font-size:18px;color:#facc15;font-weight:900}.team{font-size:12px;font-weight:900}
-.fbWrap{background:#000;min-height:700px;position:relative}
-.fbWrap iframe{width:100%;height:700px;border:none;background:#111}
+.fbWrap{background:#000;min-height:420px;position:relative}
+.fbWrap iframe{width:100%;height:500px;border:none;background:#111}
 .liveBadge{position:absolute;top:10px;left:10px;background:#22c55e;color:#fff;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:900;z-index:10}
 .fallbackBox{background:linear-gradient(135deg,#1e293b,#0f172a);border:2px solid #1877F2;margin:10px;border-radius:12px;padding:14px;text-align:center}
+.btn{width:100%;padding:14px;border-radius:10px;border:none;font-weight:900;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -21,55 +22,39 @@ body{background:#020617;color:#fff;max-width:700px;margin:auto}
 <div class="header"><span>🏏 MSL LIVE - Asif Amin Studio</span><span class="viewer-badge">👁️ <b id="viewerCount">0</b></span></div>
 
 <div class="iccTop">
-<div><div class="team" id="tA">Team A <span class="sc" id="sA">0/0</span></div><div style="font-size:9px;color:#94a3b8" id="oA">0.0 / 5</div><div class="team" id="tB" style="margin-top:4px">Team B <span class="sc" id="sB">0/0</span></div><div style="font-size:9px;color:#94a3b8" id="oB">0.0 / 5</div></div>
-<div style="text-align:center"><div style="font-size:10px;color:#94a3b8" id="batInfoTop">Loading...</div><div style="color:#facc15;font-size:10px;margin-top:4px" id="needTop">Target -</div></div>
-<div><button onclick="document.getElementById('fbVideo').src=document.getElementById('fbVideo').src" style="background:#1877F2;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:10px;font-weight:900">↻ Reload FB</button></div>
+<div>
+<div class="team" id="tA">Team A <span class="sc">0/0</span></div>
+<div style="font-size:9px;color:#94a3b8" id="oA">0.0 / 5</div>
+<div class="team" id="tB" style="margin-top:4px">Team B <span class="sc">0/0</span></div>
+<div style="font-size:9px;color:#94a3b8" id="oB">0.0 / 5</div>
+</div>
+<div style="text-align:center"><div style="font-size:10px;color:#94a3b8" id="batInfoTop">Waiting for Admin...</div><div style="color:#facc15;font-size:10px;margin-top:4px" id="needTop">Target -</div></div>
+<div><button onclick="reloadFB()" style="background:#1877F2;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:10px;font-weight:900">↻ Reload FB</button></div>
 </div>
 
-<div class="fallbackBox" id="fallbackBox" style="display:none">
+<div class="fallbackBox" id="fallbackBox">
 <div style="font-size:40px">📺</div>
-<div style="color:#facc15;font-weight:900;margin-top:6px">Facebook Ne Video Block Kar Diya</div>
-<div style="color:#94a3b8;font-size:11px;margin-top:4px">Ye Facebook ka rule hai - GitHub pe Live iframe block hota hai</div>
-<div id="fbLinkText" style="color:#64748b;font-size:10px;margin-top:6px;word-break:break-all"></div>
-<button onclick="openFB()" style="margin-top:12px;width:100%;padding:14px;border-radius:10px;background:#1877F2;color:#fff;border:none;font-weight:900;font-size:14px">🔵 Facebook App Me LIVE Dekho - 1 Tap</button>
-<a id="fbDirect" href="#" target="_blank" style="display:block;margin-top:8px;padding:12px;border-radius:10px;background:#000;color:#fff;text-decoration:none;border:1px solid #334155;font-weight:900;font-size:13px;text-align:center">🌐 Browser Me Facebook Kholo</a>
+<div style="color:#facc15;font-weight:900;margin-top:6px">LIVE VIDEO - Facebook App Me Dekho</div>
+<div style="color:#94a3b8;font-size:11px;margin-top:4px">Facebook apni website ke bahar video block karta hai, is liye button se kholo</div>
+<div id="fbLinkText" style="color:#64748b;font-size:10px;margin-top:6px;word-break:break-all">No Live Link Yet</div>
+<button onclick="openFB()" class="btn" style="margin-top:12px;background:#1877F2;color:#fff">🔵 Facebook App Me LIVE Dekho - 1 Tap</button>
+<a id="fbDirect" href="https://www.facebook.com/asifaminstudio" target="_blank" style="display:block;margin-top:8px;padding:12px;border-radius:10px;background:#000;color:#fff;text-decoration:none;border:1px solid #334155;font-weight:900;font-size:13px;text-align:center">🌐 Browser Me Facebook Kholo</a>
 <div style="background:#020617;padding:8px;border-radius:6px;margin-top:10px;border:1px solid #22c55e;text-align:left">
 <div style="color:#22c55e;font-size:10px;font-weight:900">✅ Trick - Score Kabhi Gaib Nahi Hoga:</div>
-<div style="color:#94a3b8;font-size:10px">1. Blue button dabao - Facebook App me Live khulega<br>2. Wapas is tab pe aao (Recent Apps se) - Upar score LIVE rahega<br>3. Android Split Screen use karo - Upar Facebook, Neeche Score!</div>
+<div style="color:#94a3b8;font-size:10px">1. Blue button dabao - Facebook App me Live khulega<br>2. Wapas is tab pe aao - Upar score LIVE rahega<br>3. Split Screen use karo - Upar Facebook, Neeche Score!</div>
 </div>
 </div>
 
-<div class="fbWrap" id="fbWrap">
-<div class="liveBadge" id="liveBadge">🔴 LIVE ON - Asif Amin Studio</div>
+<div class="fbWrap">
+<div class="liveBadge" id="liveBadge">🔴 WAITING FOR ADMIN</div>
 <iframe id="fbVideo" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
-<!-- ========================================== -->
-<!-- NEECHAY WALA NAYA LIVE VIDEO SECTION -->
-<!-- ========================================== -->
-<div id="bottomLiveWrap" style="display:none; margin: 0 10px 20px 10px; background: #0f172a; border: 2px solid #facc15; border-radius: 12px; overflow: hidden; max-width: 680px;">
-    <div style="background: #facc15; color: #000; padding: 8px; text-align: center; font-weight: 900; font-size: 14px;">
-        📺 LIVE VIDEO (Admin Link)
-    </div>
-    <div id="bottomLinkText" style="color: #94a3b8; font-size: 10px; word-break: break-all; padding: 8px; text-align: center; background: #1e293b;"></div>
-    
-    <div style="position: relative; width: 100%; height: 400px; background: #000;">
-        <iframe id="bottomIframe" style="width: 100%; height: 100%; border: none;" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
-        
-        <!-- Agar Facebook block kare toh ye screen aayegi -->
-        <div id="bottomBlocker" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2, 6, 23, 0.95); display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center;">
-            <div style="font-size: 50px; margin-bottom: 10px;">🛡️</div>
-            <div style="color: #ef4444; font-size: 16px; font-weight: 900; margin-bottom: 5px;">Facebook Ne Yahan Video Block Ki Hai</div>
-            <div style="color: #94a3b8; font-size: 12px; margin-bottom: 20px;">Facebook nayi websites par direct live play nahi hone deta. Neeche button se dekhein:</div>
-            <a id="bottomDirectBtn" href="#" target="_blank" style="background: #1877F2; color: #fff; padding: 15px 20px; border-radius: 8px; text-decoration: none; font-weight: 900; font-size: 16px; width: 90%; box-shadow: 0 4px 15px rgba(24, 119, 242, 0.4);">🔵 Facebook App Me Live Dekhein</a>
-        </div>
-    </div>
-</div>
-<!-- ========================================== -->
-
 <script>
 let currentFbLink='';
-function openFB(){ if(currentFbLink) window.open(currentFbLink,'_blank'); else window.open('https://www.facebook.com/asifaminstudio','_blank'); }
+let lastSrc='';
+function openFB(){ window.open(currentFbLink || 'https://www.facebook.com/asifaminstudio','_blank'); }
+function reloadFB(){ const f=document.getElementById('fbVideo'); f.src=f.src; }
 </script>
 
 <script type="module">
@@ -77,73 +62,47 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
 import { getDatabase, ref, set, onValue, onDisconnect } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 const cfg={apiKey:"AIzaSyAfdtWU8fHz-WQ-JnptfKDHoKcJyP2us4",authDomain:"live-score-msl.firebaseapp.com",databaseURL:"https://live-score-msl-default-rtdb.firebaseio.com",projectId:"live-score-msl",storageBucket:"live-score-msl.firebasestorage.app",messagingSenderId:"905774460099",appId:"1:905774460099:web:6b87f3c1c9fb0a67850676"};
 const app=initializeApp(cfg); const db=getDatabase(app);
-const myId='viewer_'+Date.now(); const myRef=ref(db,'msl/viewers/'+myId);
+
+// FIX 1: Unique Viewer ID - ab count sahi aayega
+const myId='viewer_'+Date.now()+'_'+Math.floor(Math.random()*999999);
+const myRef=ref(db,'msl/viewers/'+myId);
 set(myRef,{type:'viewer',time:Date.now()}); onDisconnect(myRef).remove();
 onValue(ref(db,'msl/viewers'),s=>{document.getElementById('viewerCount').innerText=s.exists()?Object.values(s.val()).filter(v=>v.type==='viewer').length:0;});
 
+// FIX 2: Admin se same structure parh raha hai - msl/pro
 onValue(ref(db,'msl/pro'),s=>{
- const d=s.val();if(!d)return; const a=d.teams.A,b=d.teams.B;
+ const d=s.val(); if(!d || !d.teams || !d.teams.A || !d.teams.B) return;
+ const a=d.teams.A, b=d.teams.B;
  const cur=d.bat=='A'?a:b;
- const batText=`${cur.name} ${cur.runs}/${cur.wickets} (${Math.floor(cur.balls/6)}.${cur.balls%6})`;
+ const fmt=(t)=> Math.floor(t.balls/6)+'.'+(t.balls%6);
+
  document.getElementById('tA').innerHTML=`${a.name} <span class="sc">${a.runs}/${a.wickets}</span>`;
  document.getElementById('tB').innerHTML=`${b.name} <span class="sc">${b.runs}/${b.wickets}</span>`;
- document.getElementById('oA').innerText=`${Math.floor(a.balls/6)}.${a.balls%6} / ${d.OVER_LIMIT}`;
- document.getElementById('oB').innerText=`${Math.floor(b.balls/6)}.${b.balls%6} / ${d.OVER_LIMIT}`;
- document.getElementById('batInfoTop').innerText=batText;
+ document.getElementById('oA').innerText=`${fmt(a)} / ${d.OVER_LIMIT||5}`;
+ document.getElementById('oB').innerText=`${fmt(b)} / ${d.OVER_LIMIT||5}`;
+ document.getElementById('batInfoTop').innerText=`${cur.name} ${cur.runs}/${cur.wickets} (${fmt(cur)})`;
  document.getElementById('needTop').innerText=d.inn==2?`Need ${Math.max(0,d.target-cur.runs)} from ${d.TOTAL-cur.balls}`:`CRR ${(cur.balls?(cur.runs/(cur.balls/6)).toFixed(2):'0.00')}`;
 
  currentFbLink=d.fbLiveLink||'';
  const fbVideo=document.getElementById('fbVideo');
- const fallback=document.getElementById('fallbackBox');
  const badge=document.getElementById('liveBadge');
- const linkText=document.getElementById('fbLinkText');
- const direct=document.getElementById('fbDirect');
- 
- // Naye neechay wale section ke elements
- const bottomWrap=document.getElementById('bottomLiveWrap');
- const bottomIframe=document.getElementById('bottomIframe');
- const bottomLinkText=document.getElementById('bottomLinkText');
- const bottomDirectBtn=document.getElementById('bottomDirectBtn');
- const bottomBlocker=document.getElementById('bottomBlocker');
+ document.getElementById('fbLinkText').innerText=currentFbLink || 'No Live Link Yet';
+ document.getElementById('fbDirect').href=currentFbLink || 'https://www.facebook.com/asifaminstudio';
 
  if(currentFbLink && currentFbLink.includes('facebook.com')){
-   linkText.innerText=currentFbLink;
-   direct.href=currentFbLink;
-   badge.innerText='🔴 LIVE ON - Trying to Load...';
-   badge.style.background='#f59e0b';
-   
-   // Try to load - but Facebook will likely block after 3-4 sec
+   badge.innerText='🔴 LIVE - Button Se Dekho';
+   badge.style.background='#ef4444';
    const enc=encodeURIComponent(currentFbLink);
-   const trySrc=`https://www.facebook.com/plugins/video.php?href=${enc}&show_text=0&width=700&height=700&autoplay=1&mute=0`;
-   if(fbVideo.src!==trySrc) fbVideo.src=trySrc;
-
-   // After 4 seconds, if black screen, show fallback buttons - This is normal!
-   setTimeout(()=>{
-     fallback.style.display='block';
-     badge.innerText='⚠️ FB Blocked - Use Buttons Below';
-     badge.style.background='#ef4444';
-   },4000);
-   
-   // ======= NEECHAY WALY SECTION KO UPDATE KARNA =======
-   bottomWrap.style.display='block';
-   bottomLinkText.innerText=currentFbLink;
-   bottomDirectBtn.href=currentFbLink;
-   if(bottomIframe.src!==trySrc) bottomIframe.src=trySrc;
-   
-   bottomBlocker.style.display='none';
-   setTimeout(()=>{
-       bottomBlocker.style.display='flex';
-   }, 4000);
-
+   const trySrc=`https://www.facebook.com/plugins/video.php?href=${enc}&show_text=0&width=700&height=500&autoplay=1&mute=0`;
+   // FIX 3: Sirf tabhi src badlo jab link badla ho - reload loop khatam
+   if(lastSrc!==trySrc){ fbVideo.src=trySrc; lastSrc=trySrc; }
  } else {
-   fallback.style.display='none';
-   fbVideo.src='https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fasifaminstudio&tabs=timeline&width=700&height=700&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false';
    badge.innerText='🔴 WAITING FOR ADMIN';
    badge.style.background='#334155';
-   
-   // Naya section chupana jab link na ho
-   bottomWrap.style.display='none';
-   bottomIframe.src='';
+   if(lastSrc!=='waiting'){
+     fbVideo.src='https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fasifaminstudio&tabs=timeline&width=700&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false';
+     lastSrc='waiting';
+   }
  }
 });
 </script>
